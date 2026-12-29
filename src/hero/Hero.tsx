@@ -80,7 +80,7 @@ export default function Hero() {
 
       const track = box.height - window.innerHeight;
       const scrolled = track > 0 ? Math.min(1, Math.max(0, -box.top / track)) : 0;
-      const flood = Math.max(0, scrolled - 0.08) * 2.6;
+      const flood = Math.max(0, scrolled - 0.04) * 2.6;
       if (copy.current) {
         copy.current.style.opacity = String(1 - Math.min(1, scrolled * 3.2));
         copy.current.style.visibility = scrolled > 0.32 ? 'hidden' : 'visible';
@@ -181,7 +181,7 @@ export default function Hero() {
           {!fallback && (
             <div className="trainer">
               <p id="trainer-note">
-                The big word is not a font. A neural network is learning to draw it, in your browser, right now.
+                The big name isn’t a font. A small neural network is learning to draw it in your browser.
               </p>
               <label className="scrub">
                 <span>

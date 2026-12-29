@@ -124,7 +124,7 @@ export default function Network() {
       let busy = false;
       const peak = Math.max(...info.between, 1);
       const [cy, sy, cp, sp] = [Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch)];
-      const R = Math.min(w * 0.46, h * 0.56);
+      const R = Math.min(w * 0.46, h * 0.47);
       screen = base.map((q, i) => {
         const ease = still ? 1 : Math.min(1, dt * 5);
         const goalFade = gone.has(i) ? 0 : 1;
