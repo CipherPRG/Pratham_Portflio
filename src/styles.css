@@ -43,7 +43,7 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 .hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 600px; overflow: hidden; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero.is-static { height: auto; }
-.hero-word { position: absolute; top: 14%; left: var(--gutter); font-size: 21vw; line-height: 1; font-weight: 800; font-stretch: 125%; }
+.hero-word { position: absolute; top: 14%; left: var(--gutter); font-size: 16vw; line-height: 1; font-weight: 800; font-stretch: 125%; }
 .hero-copy {
   position: absolute; inset: auto 0 0; padding: 0 var(--gutter) clamp(24px, 4.5vh, 48px);
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 6vw, 110px); align-items: end;
