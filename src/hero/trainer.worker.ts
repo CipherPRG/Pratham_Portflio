@@ -28,7 +28,7 @@ self.onmessage = async (e: MessageEvent<Job>) => {
   const { id, target, tw, th, aspect } = e.data;
   current = id;
   const rand = mulberry(7);
-  const net = new Net(15, rand);
+  const net = new Net(aspect < 1.1 ? 15 * Math.min(2.4, 1.1 / aspect) : 15, rand);
 
   // Where to ask the network for its answer. Early blobs need few points, finished letters need many.
   const makeGrid = (points: number) => {

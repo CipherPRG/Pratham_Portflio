@@ -175,6 +175,7 @@ export default function Hero() {
             </p>
             <p className="hero-links">
               <a className="button" href="#work">See the work</a>
+              <a href="/Pratham_Rampurmath_Resume.pdf" target="_blank" rel="noreferrer">Resume (PDF)</a>
               <a href="mailto:prathamr428@gmail.com">Email me</a>
             </p>
           </div>

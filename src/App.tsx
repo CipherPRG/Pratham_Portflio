@@ -3,6 +3,7 @@ import Hero from './hero/Hero';
 import LoadTest from './demos/LoadTest';
 import Match from './demos/Match';
 import Network from './demos/Network';
+import Pipeline from './demos/Pipeline';
 import Scrub from './demos/Scrub';
 
 const MAIL = 'prathamr428@gmail.com';
@@ -73,6 +74,11 @@ const MORE: { name: string; text: string; href?: string; link?: string }[] = [
     name: 'Mr Kernel',
     text: 'A channel that explains how tech works, with an automated pipeline that builds and posts the videos.',
     href: 'https://www.instagram.com/mrkernel.tech/', link: 'Watch on Instagram',
+  },
+  {
+    name: 'Power Emergency Monitor',
+    text: 'Spots power problems on servers with a random forest that checks every 60 seconds, then emails alerts. Tested on simulated servers and shown at the Lenovo Innovation Expo at NIE.',
+    href: 'https://github.com/CipherPRG/EnergyAnamolyFinal', link: 'Read the code',
   },
   {
     name: 'Placement Insights',
@@ -220,14 +226,15 @@ export default function App() {
         <section id="experience" className="experience" aria-labelledby="exp-title">
           <h2 id="exp-title">At SVNT, I lead the backend of a collector that monitors switches, cameras and servers.</h2>
           <div className="exp-body">
-            <p className="exp-when">Project intern, September 2025 to now</p>
+            <p className="exp-when">Backend intern, September 2025 to now</p>
             <p>
               It only ever reads from the devices, never changes them, and turns many vendors’ formats into one clean
-              stream. A new brand is a data file, not new code, and there are 21 so far. When a value can’t be trusted, the
+              stream. A new brand is a data file, not new code, and it covers 16 brands so far. When a value can’t be trusted, the
               design is to say so rather than report a believable wrong number.
             </p>
             <p>I also help bring new interns in, from interviewing to reviewing their work.</p>
           </div>
+          <Pipeline />
         </section>
 
         <section className="more" aria-labelledby="more-title">
@@ -264,6 +271,7 @@ export default function App() {
         <h2>I’m looking for a summer 2027 internship in backend or ML.</h2>
         <a className="mail" href={`mailto:${MAIL}`}>{MAIL}</a>
         <ul className="links">
+          <li><a href="/Pratham_Rampurmath_Resume.pdf" target="_blank" rel="noreferrer">Resume (PDF)</a></li>
           <li><a href="https://github.com/CipherPRG" target="_blank" rel="noreferrer">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/pratham-rampurmath-6461792b2/" target="_blank" rel="noreferrer">LinkedIn</a></li>
           <li><a href="#top">Back to the top</a></li>

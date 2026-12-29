@@ -63,7 +63,7 @@ export async function wordTarget(word: string, aspect: number) {
   const k = size / 100;
   ctx.font = font(size);
   // On phones the word is narrow, so stretch it upwards to hold the screen.
-  const tall = wide ? 1 : Math.min(1.7, (h * 0.3) / (inkH * k));
+  const tall = wide ? 1 : Math.min(1.45, (h * 0.3) / (inkH * k));
   const cy = h * (wide ? 0.34 : 0.3);
   ctx.setTransform(1, 0, 0, tall, 0, cy);
   ctx.fillText(

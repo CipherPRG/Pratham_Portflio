@@ -50,7 +50,7 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 }
 .hero h1 { font-size: clamp(1.75rem, 1.1rem + 2.1vw, 3rem); line-height: 1.04; font-weight: 700; letter-spacing: -0.015em; max-width: 17em; }
 .hero-intro > p { margin-top: 0.8em; max-width: 34em; }
-.hero-links { display: flex; align-items: center; gap: 24px; font-weight: 600; }
+.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; font-weight: 600; }
 .button {
   display: inline-block; padding: 12px 22px 10px; background: var(--silk); color: #fff; text-decoration: none;
   transition: transform 120ms var(--ease);
@@ -167,6 +167,19 @@ figcaption { margin-top: 14px; font-size: 0.88em; color: var(--silk-2); max-widt
 .exp-body { grid-column: 9 / -1; display: grid; gap: 1em; align-content: end; }
 .exp-when { font-weight: 700; }
 
+.pipeline { grid-column: 1 / -1; margin-top: clamp(24px, 6vh, 64px); }
+.pipeline ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.pipeline li { position: relative; padding: 34px 18px 0 0; }
+.pipeline li::before { content: ''; position: absolute; top: 8px; left: 0; right: 0; height: 4px; background: var(--silk); }
+.pipeline li:last-child::before { right: auto; width: 20px; }
+.pipeline li::after { content: ''; position: absolute; top: 0; left: 0; width: 20px; height: 20px; background: var(--silk); }
+.pipeline h3 { font-size: 1.35em; line-height: 1.1; font-weight: 700; }
+.pipeline p { margin-top: 6px; font-size: 0.94em; line-height: 1.35; }
+.pipeline ol { position: relative; }
+.pipeline ol::after { content: ''; position: absolute; z-index: 1; top: 3px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--silk); animation: travel 7s linear infinite; }
+@keyframes travel { from { left: 0; opacity: 1; } 96% { opacity: 1; } to { left: calc(100% * 5 / 6); opacity: 0; } }
+.pipeline figcaption { color: var(--silk); }
+
 /* More */
 .more { padding: clamp(80px, 14vh, 170px) var(--gutter); }
 .more h2 { font-size: clamp(1.9rem, 1rem + 3.2vw, 4rem); line-height: 1.04; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.9em; }
@@ -183,6 +196,7 @@ footer h2 { font-size: clamp(1.4rem, 1rem + 1.6vw, 2.4rem); font-weight: 500; li
 .mail { display: inline-block; margin: 0.25em 0 0.3em -0.03em; font-size: clamp(1.7rem, 7.6vw, 8.6rem); line-height: 1; font-weight: 800; letter-spacing: -0.04em; color: var(--marigold); text-decoration: none; }
 .mail:hover { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
 
+@keyframes travel-down { from { top: 0; opacity: 1; } 96% { opacity: 1; } to { top: calc(100% - 60px); opacity: 0; } }
 @media (max-width: 900px) {
   .hero-copy { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .hero-stage { min-height: 720px; }
@@ -194,6 +208,11 @@ footer h2 { font-size: clamp(1.4rem, 1rem + 1.6vw, 2.4rem); font-weight: 500; li
   .network-demo canvas { height: 58vh; }
   .experience { grid-template-columns: minmax(0, 1fr); }
   .experience > * { grid-column: 1; }
+  .pipeline ol { grid-template-columns: minmax(0, 1fr); }
+  .pipeline li { padding: 0 0 24px 40px; }
+  .pipeline li::before { top: 0; bottom: 0; left: 8px; right: auto; width: 4px; height: auto; }
+  .pipeline li:last-child::before { width: 4px; height: 20px; bottom: auto; }
+  .pipeline ol::after { top: 0; left: 3px; animation-name: travel-down; }
   .more li, .brief li, .about { grid-template-columns: minmax(0, 1fr); }
   .about > * { grid-column: 1 !important; }
 }
@@ -203,11 +222,13 @@ footer h2 { font-size: clamp(1.4rem, 1rem + 1.6vw, 2.4rem); font-weight: 500; li
   .nav-name::after { content: 'Pratham'; font-size: 1.0625rem; }
   .trainer { gap: 6px; font-size: 0.88em; }
   .trainer button { padding-inline: 10px; }
-  .hero-links { margin-top: 0.6em; }
+  .hero-links { margin-top: 0.6em; column-gap: 16px; }
+  .hero-links .button { padding-inline: 16px; }
   .match-steps { grid-template-columns: 1fr; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .pipeline ol::after { display: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
   .hero { height: auto; }
   .brief { margin-top: 0; }
