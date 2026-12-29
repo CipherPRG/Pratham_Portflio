@@ -148,7 +148,7 @@ export default function Network() {
         const near = (screen[a].z + screen[b].z) / 4 + 0.5;
         const lit = hover === a || hover === b;
         ctx.globalAlpha = o * (lit ? 1 : 0.12 + 0.4 * near);
-        ctx.strokeStyle = lit ? '#F6B221' : '#CDBBE0';
+        ctx.strokeStyle = lit ? '#FFE14D' : '#A9D3C4';
         ctx.beginPath();
         ctx.moveTo(screen[a].x, screen[a].y);
         ctx.lineTo(screen[b].x, screen[b].y);
@@ -162,22 +162,22 @@ export default function Network() {
         ctx.beginPath();
         ctx.arc(q.x, q.y, gone.has(i) ? 3 : q.r, 0, 7);
         if (gone.has(i)) {
-          ctx.strokeStyle = '#CDBBE0';
+          ctx.strokeStyle = '#A9D3C4';
           ctx.stroke();
         } else {
-          ctx.fillStyle = lead || i === hover ? '#F6B221' : info.group[i] === info.main ? '#FFFFFF' : '#FF7A6B';
+          ctx.fillStyle = lead || i === hover ? '#FFE14D' : info.group[i] === info.main ? '#FFFFFF' : '#FF7A6B';
           ctx.fill();
         }
         if ((lead || i === hover) && !gone.has(i)) {
           ctx.globalAlpha = 1;
-          ctx.font = '600 15px "Anek Latin Variable", sans-serif';
+          ctx.font = '700 15px Heros, Helvetica, Arial, sans-serif';
           const tw = ctx.measureText(people[i]).width / 2 + 6;
           const tx = Math.min(w - tw, Math.max(tw, q.x));
-          ctx.fillStyle = '#26103D';
+          ctx.fillStyle = '#0E3A30';
           ctx.globalAlpha = 0.8;
           ctx.fillRect(tx - tw, q.y - q.r - 25, tw * 2, 20);
           ctx.globalAlpha = 1;
-          ctx.fillStyle = '#F6B221';
+          ctx.fillStyle = '#FFE14D';
           ctx.fillText(people[i], tx, q.y - q.r - 10);
         }
       }

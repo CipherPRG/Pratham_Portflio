@@ -1,6 +1,6 @@
-/** How a reading travels through the SVNT collector. The order of the steps is real; the dots only show direction. */
+/** How a reading travels through the SVNT collector. The order of the steps is real; the dot only shows direction. */
 const STEPS: [string, string][] = [
-  ['Devices', 'Switches, cameras and servers from many brands'],
+  ['Devices', 'Switches, cameras and servers from 16 brands'],
   ['Classifier', 'Works out what each device is'],
   ['Discovery', 'Finds which readings that brand offers'],
   ['Polling', 'Telegraf asks for them on a schedule'],
@@ -10,16 +10,10 @@ const STEPS: [string, string][] = [
 
 export default function Pipeline() {
   return (
-    <figure className="pipeline">
-      <ol>
-        {STEPS.map(([name, what]) => (
-          <li key={name}>
-            <h3>{name}</h3>
-            <p>{what}</p>
-          </li>
-        ))}
-      </ol>
-      <figcaption>The path of one reading, from the device to the message it is sent in.</figcaption>
-    </figure>
+    <ol className="pipeline">
+      {STEPS.map(([name, what]) => (
+        <li key={name}><b>{name}</b><span>{what}</span></li>
+      ))}
+    </ol>
   );
 }

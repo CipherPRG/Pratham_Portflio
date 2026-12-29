@@ -1,71 +1,62 @@
 import type { ReactNode } from 'react';
-import Hero from './hero/Hero';
-import LoadTest from './demos/LoadTest';
+import Clip from './demos/Clip';
 import Match from './demos/Match';
 import Network from './demos/Network';
 import Pipeline from './demos/Pipeline';
-import Scrub from './demos/Scrub';
+import Training from './demos/Training';
+import { useCurrent } from './hooks';
 
 const MAIL = 'prathamr428@gmail.com';
+const RESUME = '/Pratham_Rampurmath_Resume.pdf';
+
+/** The list on the left: each project with the one fact worth remembering. */
+const INDEX: [string, string, string][] = [
+  ['mlingo', 'MLingo', 'Live, with 35 lessons and 10 labs'],
+  ['onboardiq', 'OnboardIQ', '73% right on unseen devices; a keyword parser got 34%'],
+  ['trinetra', 'TriNetra', '11.4 times better than guessing'],
+  ['amazon', 'Amazon ML Challenge', '0.953 on the public leaderboard'],
+  ['svnt', 'SVNT', 'Backend intern since September 2025'],
+  ['more', 'More projects', ''],
+  ['about', 'About', ''],
+];
+const IDS = INDEX.map(([id]) => id);
 
 type ProjectProps = {
   id: string;
-  name: string;
-  claim: string;
-  children: ReactNode;
-  lesson: [string, string];
-  facts: [string, string][];
-  links: [string, string][];
-  demo: ReactNode;
+  title: string;
+  media: ReactNode;
   caption: string;
+  children: ReactNode;
+  facts: [string, ReactNode][];
+  links?: [string, string][];
 };
 
-function Project({ id, name, claim, children, lesson, facts, links, demo, caption }: ProjectProps) {
+function Project({ id, title, media, caption, children, facts, links }: ProjectProps) {
   return (
-    <article className={`project ${id}`} id={id} aria-labelledby={`${id}-name`}>
-      <div className="project-head">
-        <h3 id={`${id}-name`}>{name}</h3>
-        <p className="claim">{claim}</p>
-      </div>
+    <article id={id} className={`project ${id}`} aria-labelledby={`${id}-title`}>
       <figure>
-        {demo}
+        {media}
         <figcaption>{caption}</figcaption>
       </figure>
-      <div className="project-text">
-        {children}
-        <div className="lesson">
-          <h4>{lesson[0]}</h4>
-          <p>{lesson[1]}</p>
-        </div>
-        <dl className="facts">
-          {facts.map(([k, v]) => (
-            <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-          ))}
+      <div className="text">
+        <h2 id={`${id}-title`}>{title}</h2>
+        <div className="lead">{children}</div>
+        {links && (
+          <ul className="links">
+            {links.map(([label, href]) => (
+              <li key={href}><a href={href} target="_blank" rel="noreferrer">{label}</a></li>
+            ))}
+          </ul>
+        )}
+        <dl>
+          {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
-        <ul className="links">
-          {links.map(([label, href]) => (
-            <li key={href}><a href={href} target="_blank" rel="noreferrer">{label}</a></li>
-          ))}
-        </ul>
       </div>
     </article>
   );
 }
 
-const BRIEF: [string, string, string, string][] = [
-  ['MLingo', 'Site for learning machine learning, team lead', 'Live, with 35 lessons and 10 labs', '#mlingo'],
-  ['OnboardIQ', 'AI agent for network monitoring, built alone', 'Right 73% of the time on 94 unseen devices, against 34% for a keyword parser', '#onboardiq'],
-  ['TriNetra', 'Network analysis for investigators, team lead', '11.4 times better than guessing at finding hidden links', '#trinetra'],
-  ['Amazon ML Challenge', 'Matching messy business names, team of four', '0.953 on the public leaderboard, top 2,500', '#matching'],
-  ['SVNT', 'Backend intern since September 2025', 'I lead the collector that monitors switches, cameras and servers', '#experience'],
-];
-
 const MORE: { name: string; text: string; href?: string; link?: string }[] = [
-  {
-    name: 'RaRo Studio',
-    text: 'Website and backend for a video editing studio. I built and secured it, and I run client relations.',
-    href: 'https://raro-studio.vercel.app', link: 'Visit the site',
-  },
   {
     name: 'Antarctic Twin',
     text: 'Digital twin for India’s Maitri and Bharati stations, for Smart India Hackathon 2026. It simulates power, fuel and failures, and is designed to keep working when the satellite link drops.',
@@ -93,190 +84,189 @@ const MORE: { name: string; text: string; href?: string; link?: string }[] = [
 ];
 
 export default function App() {
+  const current = useCurrent(IDS);
   return (
-    <>
-      <a className="skip" href="#work">Skip to the work</a>
-      <nav aria-label="Main">
-        <a href="#top" className="nav-name">Pratham Rampurmath</a>
-        <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <Hero />
+    <div className="page">
+      <a className="skip" href="#mlingo">Skip to the projects</a>
+      <header>
+        <div className="who">
+          <h1>Pratham Rampurmath</h1>
+          <p>
+            I build machine learning systems and the backends they run on. I’m looking for a summer 2027 internship.
+          </p>
+        </div>
+        <nav aria-label="Projects">
+          <ul>
+            {INDEX.map(([id, name, fact]) => (
+              <li key={id} className={id}>
+                <a href={`#${id}`} aria-current={current === id ? 'true' : undefined}>
+                  <b>{name}</b>{fact && <span>{fact}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <ul className="contact">
+          <li><a href={RESUME} target="_blank" rel="noreferrer">Resume</a></li>
+          <li><a href={`mailto:${MAIL}`}>Email</a></li>
+          <li><a href="https://github.com/CipherPRG" target="_blank" rel="noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/pratham-rampurmath-6461792b2/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        </ul>
+      </header>
+
       <main>
-        <section className="brief" aria-labelledby="brief-title">
-          <h2 id="brief-title">If you only have a minute</h2>
-          <ul>
-            {BRIEF.map(([name, what, proof, href]) => (
-              <li key={href}>
-                <a href={href}>{name}</a>
-                <span>{what}</span>
-                <span>{proof}</span>
+        <Project
+          id="mlingo"
+          title="MLingo teaches machine learning by letting you rewind the training."
+          media={<Training />}
+          caption="The neural network lab on the live site, from its first step to its last."
+          links={[['Open MLingo', 'https://mlingo-web.vercel.app']]}
+          facts={[
+            ['Result', 'Live, with 35 lessons and 10 labs that record every training step'],
+            ['My part', 'I lead the team. It began as our minor project at NIE.'],
+            ['A decision', 'I put the backend on Vercel, next to the site. Render’s free tier goes to sleep between visits, and a learner should not have to wait for a server to wake up.'],
+            ['Built with', 'Next.js, TypeScript, FastAPI, NumPy'],
+          ]}
+        >
+          <p>
+            Most courses give you the formula, the code and a final score. We got stuck on the part in between, so we built
+            it. You move through a training run like a video, and the picture, the error and the maths move together.
+          </p>
+        </Project>
+
+        <Project
+          id="onboardiq"
+          title="OnboardIQ is an AI agent that checks its own answers on the real device."
+          media={(
+            <Clip
+              src="/media/onboardiq.mp4" poster="/media/onboardiq.webp"
+              label="Screen recording of the OnboardIQ console. The agent picks a CPU reading, the device test rejects it, and its second pick is proven."
+            />
+          )}
+          caption="The console replaying a recorded run on a Linux server, sped up. Its first CPU pick is rejected and its second is proven."
+          links={[
+            ['Replay a run', 'https://cipherprg.github.io/onboardiq/'],
+            ['Watch the 3-minute demo', 'https://youtu.be/qBE-j0qqIVo'],
+            ['Read the code', 'https://github.com/CipherPRG/onboardiq'],
+          ]}
+          facts={[
+            ['Result', 'Right 73% of the time on 94 devices held back from tuning. A keyword parser got 34%.'],
+            ['Cost', 'About $0.27 in model calls per run'],
+            ['My part', 'All of it. A solo build for the Meta Global AI Developer Hackathon, 2026.'],
+            ['What went wrong', 'My checker rejected a correct answer, because the router was already busy before the load test began. Now it looks for that first and says “run it again” instead of “wrong”.'],
+            ['Built with', 'Python, SNMP, Muse Spark, React, TypeScript, Docker'],
+          ]}
+        >
+          <p>
+            To monitor a new kind of network device, someone has to read its manual and wire it up by hand. OnboardIQ gives
+            the manual to a language model, then tests each pick on the device under real load. A wrong pick goes back to
+            the model with the numbers that disproved it.
+          </p>
+        </Project>
+
+        <Project
+          id="trinetra"
+          title="TriNetra shows investigators who a network depends on."
+          media={<Network />}
+          caption="53 people and 106 email links from GAStech, a fictional company in the VAST Challenge dataset. Drag to turn it, or click someone to remove them."
+          links={[['Read the code', 'https://github.com/Nishit1909/TriNetra']]}
+          facts={[
+            ['Result', 'Finds hidden links 11.4 times better than random guessing, tested on 24 real covert networks'],
+            ['My part', 'Team lead, working on the machine learning side'],
+            ['What went wrong', 'Our first test flattered one of our methods, because some of the networks shared people. We held related networks out together and ran it again. The number here is from the stricter test.'],
+            ['Built with', 'Python, FastAPI, PostgreSQL, Neo4j, React'],
+          ]}
+        >
+          <p>
+            Built for a Smart India Hackathon problem. It ranks who matters in a case, suggests links nobody recorded, and
+            shows the evidence and the innocent explanations next to every lead. The person with the most contacts is often
+            not the one holding things together.
+          </p>
+        </Project>
+
+        <Project
+          id="amazon"
+          title="Matching 10 million messy listings to 1.7 million businesses."
+          media={<Match />}
+          caption="Uses the name-cleaning rules from our entry with a much simpler score. These businesses are made up."
+          links={[['Read the code', 'https://github.com/CipherPRG/ML-Chads']]}
+          facts={[
+            ['Result', '0.953 F0.5 on the public leaderboard, and a top 2,500 finish'],
+            ['My part', 'Features and model, in a team of four'],
+            ['What went wrong', 'Our own score kept coming out about 1.5 points better than the leaderboard. In our sample each listing had about 2 lookalikes to beat, and in the real data about 9.5. Fixing the sample helped more than any new model.'],
+            ['Built with', 'Python, LightGBM, pandas'],
+          ]}
+        >
+          <p>
+            Our entry for the Amazon ML Challenge 2026. The same business shows up with typos, short forms and names in
+            Indian scripts, and the test set added a country the model had never seen.
+          </p>
+        </Project>
+
+        <Project
+          id="svnt"
+          title="At SVNT, I lead the backend of a collector that watches switches, cameras and servers."
+          media={<Pipeline />}
+          caption="The path of one reading, from the device to the message it is sent in."
+          facts={[
+            ['Role', 'Backend intern, September 2025 to now'],
+            ['Coverage', '16 brands so far. A new brand is a data file, not new code.'],
+            ['A decision', 'When a value can’t be trusted, the design is to say so rather than report a believable wrong number.'],
+            ['Team', 'I also help bring in new interns, from interviewing to reviewing their work.'],
+          ]}
+        >
+          <p>
+            It only ever reads from the devices, never changes them, and turns many vendors’ formats into one clean stream.
+          </p>
+        </Project>
+
+        <section id="more" aria-labelledby="more-title">
+          <figure className="raro">
+            <img src="/media/raro.webp" width={1378} height={860} loading="lazy" alt="RaRo Studio home page, with its two founders and the headline Cut for the replay" />
+            <figcaption>RaRo Studio’s home page, with founders Rohan and Rahul.</figcaption>
+          </figure>
+          <div className="text">
+            <h2 id="more-title">More projects</h2>
+            <ul className="rows">
+              <li>
+                <h3>RaRo Studio</h3>
+                <div>
+                  <p>Website and backend for a video editing studio. I built and secured it, and I run client relations.</p>
+                  <a href="https://raro-studio.vercel.app" target="_blank" rel="noreferrer">Visit RaRo Studio</a>
+                </div>
               </li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="work" aria-labelledby="work-title">
-          <h2 id="work-title" className="sr-only">Selected work</h2>
-
-          <Project
-            id="mlingo"
-            name="MLingo"
-            claim="A site for learning machine learning, where you can rewind the training."
-            demo={<Scrub />}
-            caption="Real gradient descent on 26 points. Drag the slider, or break it with a bad learning rate."
-            lesson={[
-              'A decision I made',
-              'I put the backend on Vercel, next to the site. Render’s free tier goes to sleep between visits, and a learner should not have to wait for a server to wake up.',
-            ]}
-            facts={[
-              ['On the site', '35 lessons and 10 labs that record every training step'],
-              ['My part', 'I lead the team. It began as our minor project at NIE.'],
-              ['Built with', 'Next.js, TypeScript, FastAPI, NumPy'],
-            ]}
-            links={[
-              ['Open MLingo', 'https://mlingo-web.vercel.app'],
-            ]}
-          >
-            <p>
-              Most courses give you the formula, then the code, then a final score. We got stuck on the part in between, so
-              we built it. MLingo keeps every step of a training run, and you scrub through it like video: the line, the
-              error, the weights and the maths all move together.
-            </p>
-          </Project>
-
-          <Project
-            id="onboardiq"
-            name="OnboardIQ"
-            claim="An AI agent that sets up monitoring for network devices, then checks its own answers on the device."
-            demo={<LoadTest />}
-            caption="Replays measurements from a real recorded run on a Linux laptop."
-            lesson={[
-              'What went wrong',
-              'My own checker rejected a correct answer. The router was already busy before the load test began, so nothing could rise. Now it checks for that first and says “run it again” instead of “wrong”.',
-            ]}
-            facts={[
-              ['Result', 'Picked the right object 73% of the time on 94 devices held back from tuning. A keyword parser got 34%.'],
-              ['My part', 'Solo build for the Meta Global AI Developer Hackathon, 2026'],
-              ['Built with', 'Python, SNMP, Muse Spark, React, TypeScript, Docker'],
-            ]}
-            links={[
-              ['Replay a run', 'https://cipherprg.github.io/onboardiq/'],
-              ['Watch the 3-minute demo', 'https://youtu.be/qBE-j0qqIVo'],
-              ['Read the code', 'https://github.com/CipherPRG/onboardiq'],
-            ]}
-          >
-            <p>
-              Adding a new kind of network device to a monitoring system means someone reads its manual and wires it up by
-              hand. OnboardIQ gives the manual to a language model, then tests each pick on the device under real load. A
-              wrong pick goes back to the model with the numbers that disproved it.
-            </p>
-          </Project>
-
-          <Project
-            id="trinetra"
-            name="TriNetra"
-            claim="A tool that helps investigators see who a network depends on."
-            demo={<Network />}
-            caption="53 people and 106 email links from GAStech, a fictional company in the VAST Challenge dataset. Bigger dots carry more paths. Drag to turn it, click someone to remove them."
-            lesson={[
-              'What went wrong',
-              'Our first test made one of our methods look better than it was, because some of the networks shared people. We held related networks out together and ran it again. The number here is from the stricter test.',
-            ]}
-            facts={[
-              ['Result', 'Its ranker recovers hidden links 11.4 times better than random guessing, tested on 24 real covert networks'],
-              ['My part', 'Team lead, working on the machine learning side'],
-              ['Built with', 'Python, FastAPI, PostgreSQL, Neo4j, React'],
-            ]}
-            links={[['Read the code', 'https://github.com/Nishit1909/TriNetra']]}
-          >
-            <p>
-              An investigation tool built for a Smart India Hackathon problem. It ranks who matters in a case, suggests links
-              nobody recorded, and shows the evidence and the innocent explanations next to every lead. The person with the
-              most contacts is often not the one holding things together.
-            </p>
-          </Project>
-
-          <Project
-            id="matching"
-            name="1.7 million businesses, 10 million messy names"
-            claim="Our Amazon ML Challenge entry: work out which listings are the same business."
-            demo={<Match />}
-            caption="Uses the name-cleaning rules from our entry with a much simpler score. The businesses are made up."
-            lesson={[
-              'What went wrong',
-              'Our own score kept coming out about 1.5 points better than the leaderboard. In our sample each listing had about 2 lookalikes to beat, and in the real data about 9.5. Fixing the sample helped more than any new model.',
-            ]}
-            facts={[
-              ['Result', '0.953 F0.5 on the public leaderboard, and a top 2,500 finish'],
-              ['My part', 'Features and model, in a team of four'],
-              ['Built with', 'Python, LightGBM, pandas'],
-            ]}
-            links={[['Read the code', 'https://github.com/CipherPRG/ML-Chads']]}
-          >
-            <p>
-              Our entry for the Amazon ML Challenge 2026. The same business shows up with typos, short forms and names in
-              Indian scripts, and the test set added a country the model had never seen.
-            </p>
-          </Project>
-        </section>
-
-        <section id="experience" className="experience" aria-labelledby="exp-title">
-          <h2 id="exp-title">At SVNT, I lead the backend of a collector that monitors switches, cameras and servers.</h2>
-          <div className="exp-body">
-            <p className="exp-when">Backend intern, September 2025 to now</p>
-            <p>
-              It only ever reads from the devices, never changes them, and turns many vendors’ formats into one clean
-              stream. A new brand is a data file, not new code, and it covers 16 brands so far. When a value can’t be trusted, the
-              design is to say so rather than report a believable wrong number.
-            </p>
-            <p>I also help bring new interns in, from interviewing to reviewing their work.</p>
+              {MORE.map((m) => (
+                <li key={m.name}>
+                  <h3>{m.name}</h3>
+                  <div>
+                    <p>{m.text}</p>
+                    {m.href && <a href={m.href} target="_blank" rel="noreferrer" aria-label={`${m.link}: ${m.name}`}>{m.link}</a>}
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
-          <Pipeline />
         </section>
 
-        <section className="more" aria-labelledby="more-title">
-          <h2 id="more-title">More things I’ve built</h2>
-          <ul>
-            {MORE.map((m) => (
-              <li key={m.name}>
-                <h3>{m.name}</h3>
-                <p>{m.text}</p>
-                {m.href && <a href={m.href} target="_blank" rel="noreferrer" aria-label={`${m.link}: ${m.name}`}>{m.link}</a>}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="about" id="about" aria-labelledby="about-title">
-          <h2 id="about-title">About me</h2>
-          <div>
-            <p>
-              I’m from Bangalore and study AI and ML at NIE Mysuru, where I live in the hostel during term. I started with a
-              command-line tic-tac-toe game in 2025. These days most of my work is Python, FastAPI and PostgreSQL, with
-              TypeScript when a project needs a front end.
-            </p>
-            <p>
-              I’ve led our Lenovo Alpha project team and a six-person Smart India Hackathon team that was shortlisted from
-              NIE. I also handle events and marketing for The 4th Wall, our filmmaking club.
-            </p>
-            <p>Outside of that, it’s Formula 1. I support Red Bull and Max Verstappen.</p>
+        <section id="about" aria-labelledby="about-title">
+          <div className="text">
+            <h2 id="about-title">About</h2>
+            <div className="lead">
+              <p>
+                I’m from Bangalore and study AI and ML at NIE Mysuru, graduating in 2028. I started with a command-line
+                tic-tac-toe game in 2025. These days most of my work is Python, FastAPI and PostgreSQL, with TypeScript when
+                a project needs a front end.
+              </p>
+              <p>
+                I’ve led our Lenovo Alpha project team and a six-person Smart India Hackathon team that was shortlisted from
+                NIE. I also handle events and marketing for The 4th Wall, our filmmaking club.
+              </p>
+              <p>Outside of that, it’s Formula 1. I support Red Bull and Max Verstappen.</p>
+            </div>
+            <a className="mail" href={`mailto:${MAIL}`}>{MAIL}</a>
           </div>
         </section>
       </main>
-
-      <footer id="contact">
-        <h2>I’m looking for a summer 2027 internship in backend or ML.</h2>
-        <a className="mail" href={`mailto:${MAIL}`}>{MAIL}</a>
-        <ul className="links">
-          <li><a href="/Pratham_Rampurmath_Resume.pdf" target="_blank" rel="noreferrer">Resume (PDF)</a></li>
-          <li><a href="https://github.com/CipherPRG" target="_blank" rel="noreferrer">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/pratham-rampurmath-6461792b2/" target="_blank" rel="noreferrer">LinkedIn</a></li>
-          <li><a href="#top">Back to the top</a></li>
-        </ul>
-      </footer>
-    </>
+    </div>
   );
 }

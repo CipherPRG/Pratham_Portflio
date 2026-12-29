@@ -1,17 +1,12 @@
-# Pratham Rampurmath, portfolio
+# pratham-portflio
 
-React, TypeScript and Vite. No animation or 3D libraries: the moving parts are written in this repository.
+My portfolio, built with React, TypeScript and Vite. Live at https://pratham-portflio.vercel.app
 
-- `src/hero/` trains a small neural network in a Web Worker until it can draw a word. `net.ts` is the network and its
-  backpropagation, `target.ts` turns the word into a distance field, `field.ts` renders the network's output in WebGL2.
-- `src/demos/` has one working demo per project.
-- `src/App.tsx` holds all the text.
+- `src/App.tsx`: all the text and the project list
+- `src/demos/Training.tsx`: five real captures of the MLingo neural network lab
+- `src/demos/Clip.tsx`: screen recording of the OnboardIQ console replaying a recorded run
+- `src/demos/Network.tsx`: 3D network from the fictional GAStech data in the VAST Challenge
+- `src/demos/Match.tsx`: name matching, using rules ported from our Amazon ML Challenge entry
+- `src/demos/Pipeline.tsx`: the steps of the SVNT collector
 
-```bash
-npm install
-npm run dev      # local site
-npm run build    # type-check and build to dist/
-```
-
-The network demo uses GAStech, a fictional company from the VAST Challenge dataset. The OnboardIQ demo replays
-measurements from the `laptop_full` recording in the OnboardIQ repository.
+Run it with `npm ci && npm run dev`. The typeface is TeX Gyre Heros, from the GUST font project.
