@@ -53,11 +53,11 @@ function Project({ id, name, claim, children, lesson, facts, links, demo, captio
 }
 
 const BRIEF: [string, string, string, string][] = [
-  ['SVNT', 'Backend intern since September 2025', 'I lead the collector that monitors switches, cameras and servers', '#experience'],
-  ['OnboardIQ', 'AI agent for network monitoring, built alone', 'Right 73% of the time on 94 unseen devices, against 34% for a keyword parser', '#onboardiq'],
   ['MLingo', 'Site for learning machine learning, team lead', 'Live, with 35 lessons and 10 labs', '#mlingo'],
+  ['OnboardIQ', 'AI agent for network monitoring, built alone', 'Right 73% of the time on 94 unseen devices, against 34% for a keyword parser', '#onboardiq'],
   ['TriNetra', 'Network analysis for investigators, team lead', '11.4 times better than guessing at finding hidden links', '#trinetra'],
   ['Amazon ML Challenge', 'Matching messy business names, team of four', '0.953 on the public leaderboard, top 2,500', '#matching'],
+  ['SVNT', 'Backend intern since September 2025', 'I lead the collector that monitors switches, cameras and servers', '#experience'],
 ];
 
 const MORE: { name: string; text: string; href?: string; link?: string }[] = [
@@ -122,6 +122,32 @@ export default function App() {
           <h2 id="work-title" className="sr-only">Selected work</h2>
 
           <Project
+            id="mlingo"
+            name="MLingo"
+            claim="A site for learning machine learning, where you can rewind the training."
+            demo={<Scrub />}
+            caption="Real gradient descent on 26 points. Drag the slider, or break it with a bad learning rate."
+            lesson={[
+              'A decision I made',
+              'I put the backend on Vercel, next to the site. Render’s free tier goes to sleep between visits, and a learner should not have to wait for a server to wake up.',
+            ]}
+            facts={[
+              ['On the site', '35 lessons and 10 labs that record every training step'],
+              ['My part', 'I lead the team. It began as our minor project at NIE.'],
+              ['Built with', 'Next.js, TypeScript, FastAPI, NumPy'],
+            ]}
+            links={[
+              ['Open MLingo', 'https://mlingo-web.vercel.app'],
+            ]}
+          >
+            <p>
+              Most courses give you the formula, then the code, then a final score. We got stuck on the part in between, so
+              we built it. MLingo keeps every step of a training run, and you scrub through it like video: the line, the
+              error, the weights and the maths all move together.
+            </p>
+          </Project>
+
+          <Project
             id="onboardiq"
             name="OnboardIQ"
             claim="An AI agent that sets up monitoring for network devices, then checks its own answers on the device."
@@ -146,32 +172,6 @@ export default function App() {
               Adding a new kind of network device to a monitoring system means someone reads its manual and wires it up by
               hand. OnboardIQ gives the manual to a language model, then tests each pick on the device under real load. A
               wrong pick goes back to the model with the numbers that disproved it.
-            </p>
-          </Project>
-
-          <Project
-            id="mlingo"
-            name="MLingo"
-            claim="A site for learning machine learning, where you can rewind the training."
-            demo={<Scrub />}
-            caption="Real gradient descent on 26 points. Drag the slider, or break it with a bad learning rate."
-            lesson={[
-              'A decision I made',
-              'I put the backend on Vercel, next to the site. Render’s free tier goes to sleep between visits, and a learner should not have to wait for a server to wake up.',
-            ]}
-            facts={[
-              ['On the site', '35 lessons and 10 labs that record every training step'],
-              ['My part', 'I lead the team. It began as our minor project at NIE.'],
-              ['Built with', 'Next.js, TypeScript, FastAPI, NumPy'],
-            ]}
-            links={[
-              ['Open MLingo', 'https://mlingo-web.vercel.app'],
-            ]}
-          >
-            <p>
-              Most courses give you the formula, then the code, then a final score. We got stuck on the part in between, so
-              we built it. MLingo keeps every step of a training run, and you scrub through it like video: the line, the
-              error, the weights and the maths all move together.
             </p>
           </Project>
 
